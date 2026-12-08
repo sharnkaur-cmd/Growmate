@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Set up your business profile in GrowMate AI.">
+
+    <title>Business Profile | GrowMate AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <script
+        src="{{ url_for('static', filename='js/app.js') }}"
+        defer
+    ></script>
+</head>
+
+<body class="profile-page">
+
+    <main class="profile-container">
+
+        <!-- Page heading -->
+        <header class="profile-header">
+            <a href="/" class="profile-brand">GrowMate<span>AI</span></a>
+
+            <p class="profile-step">BUSINESS SETUP · STEP 1</p>
+
+            <h1>Let's grow your business.</h1>
+
+            <p class="profile-subtitle">
+                Tell us a little about your business. We'll use these details
+                to create marketing ideas that fit your goals and customers.
+            </p>
+
+            <div class="profile-progress">
+                <span></span>
+            </div>
+            <p class="progress-label">Business profile setup</p>
+        </header>
+
+        <!-- Profile form -->
+        <section class="profile-card">
+
+            <div class="profile-card-heading">
+                <div>
+                    <p class="section-eyebrow">YOUR BUSINESS</p>
+                    <h2>Business information</h2>
+                    <p>Start with the basics about your business.</p>
+                </div>
+                <div class="profile-icon" aria-hidden="true">✦</div>
+            </div>
+
+            <form id="business-profile-form">
+
+                <!-- Business details -->
+                <div class="profile-form-section">
+                    <h3>About your business</h3>
+
+                    <div class="profile-form-grid">
+
+                        <div class="profile-field">
+                            <label for="business_name">Business name <span>*</span></label>
+                            <input
+                                id="business_name"
+                                name="business_name"
+                                type="text"
+                                maxlength="100"
+                                autocomplete="organization"
+                                placeholder="Enter your business name"
+                                required
+                            >
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="business_type">Business category <span>*</span></label>
+                            <input
+                                id="business_type"
+                                name="business_type"
+                                type="text"
+                                maxlength="60"
+                                placeholder="e.g. Café, salon, bakery"
+                                required
+                            >
+                        </div>
+
+                        <div class="profile-field profile-full-width">
+                            <label for="description">Business description</label>
+                            <textarea
+                                id="description"
+                                name="description"
+                                maxlength="500"
+                                rows="4"
+                                placeholder="What do you sell or what services do you offer?"
+                            ></textarea>
+                            <small>Describe your business in a few sentences.</small>
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="city">Business location <span>*</span></label>
+                            <input
+                                id="city"
+                                name="city"
+                                type="text"
+                                maxlength="80"
+                                autocomplete="address-level2"
+                                placeholder="Enter your city"
+                                required
+                            >
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <!-- Customer details -->
+                <div class="profile-form-section">
+                    <h3>Your ideal customers</h3>
+                    <p class="section-description">
+                        Help GrowMate understand who you want to reach.
+                    </p>
+
+                    <div class="profile-field">
+                        <label for="target_audience">Who are your target customers? <span>*</span></label>
+                        <textarea
+                            id="target_audience"
+                            name="target_audience"
+                            maxlength="200"
+                            rows="3"
+                            placeholder="e.g. Students, working professionals, families..."
+                            required
+                        ></textarea>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="profile-form-footer">
+                    <p class="profile-required">* Required fields</p>
+
+                    <button type="submit" class="profile-save-button">
+                        Save business profile
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+
+                <p
+                    id="profile-status"
+                    class="profile-status"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+        </section>
+
+        <footer class="profile-footer">
+            <p>Made for small businesses, powered by GrowMate AI.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

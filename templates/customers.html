@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers | GrowMate AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+
+<section class="profile-page">
+    <div class="profile-container">
+
+        <header class="profile-header">
+            <h1>Customer Management</h1>
+            <p>Understand your customers and reach the right audience.</p>
+        </header>
+
+        <div class="profile-card">
+            <h2 id="customer-form-heading">Add a Customer</h2>
+
+            <form id="customer-form">
+                <input type="hidden" id="customer-id">
+
+                <div class="form-group">
+                    <label for="customer-name">Customer Name</label>
+                    <input type="text" id="customer-name" required minlength="2" maxlength="100" placeholder="Enter customer name">
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-phone">Phone Number</label>
+                    <input type="tel" id="customer-phone" required minlength="10" maxlength="15" placeholder="Enter phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-email">Email</label>
+                    <input type="email" id="customer-email" maxlength="254" placeholder="Enter email (optional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-group">Customer Group</label>
+                    <select id="customer-group">
+                        <option value="New">New</option>
+                        <option value="Regular">Regular</option>
+                        <option value="VIP">VIP</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="customer-submit-button">Add Customer</button>
+                <button type="button" id="cancel-customer-edit" hidden>Cancel</button>
+
+                <p id="customer-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+
+        <div class="profile-card">
+            <h2>Your Customers</h2>
+
+            <input type="search" id="customer-search" placeholder="Search customers..." aria-label="Search customers">
+
+            <select id="customer-filter" aria-label="Filter customers">
+                <option value="All">All Groups</option>
+                <option value="New">New</option>
+                <option value="Regular">Regular</option>
+                <option value="VIP">VIP</option>
+                <option value="Inactive">Inactive</option>
+            </select>
+
+            <div id="customers-list" aria-live="polite">
+                Loading customers...
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

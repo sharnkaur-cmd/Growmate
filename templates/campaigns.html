@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plan and manage marketing campaigns with GrowMate AI.">
+    <title>Campaign Planner | GrowMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="campaigns-page">
+        <header class="campaigns-header">
+            <a href="/" class="back-link">← Back to Dashboard</a>
+            <h1>Campaign Planner</h1>
+            <p>Plan smarter campaigns and grow your business.</p>
+        </header>
+
+        <section class="campaign-form-section">
+            <h2>Create a Campaign</h2>
+            <p class="section-description">
+                Set your campaign goals, choose a product and define your budget.
+            </p>
+
+            <form id="campaign-form">
+                <div class="form-group">
+                    <label for="campaign-name">Campaign Name</label>
+                    <input
+                        type="text"
+                        id="campaign-name"
+                        name="campaign_name"
+                        placeholder="e.g. Festive Sale Campaign"
+                        minlength="2"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="campaign-product">Product ID</label>
+                    <input
+                        type="text"
+                        id="campaign-product"
+                        name="product_id"
+                        placeholder="Enter saved product ID"
+                        required
+                    >
+                    <small>Use the ID of a product saved in Products & Services.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="campaign-objective">Campaign Objective</label>
+                    <select id="campaign-objective" name="objective" required>
+                        <option value="">Select objective</option>
+                        <option value="Brand Awareness">Brand Awareness</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Engagement">Engagement</option>
+                        <option value="Lead Generation">Lead Generation</option>
+                        <option value="Customer Retention">Customer Retention</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="campaign-platform">Marketing Platform</label>
+                    <select id="campaign-platform" name="platform" required>
+                        <option value="">Select platform</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="campaign-target">Target Customer Group</label>
+                    <select id="campaign-target" name="target_group" required>
+                        <option value="">Select customer group</option>
+                        <option value="New">New Customers</option>
+                        <option value="Regular">Regular Customers</option>
+                        <option value="VIP">VIP Customers</option>
+                        <option value="Inactive">Inactive Customers</option>
+                        <option value="All">All Customers</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="campaign-budget">Campaign Budget (₹)</label>
+                    <input
+                        type="number"
+                        id="campaign-budget"
+                        name="budget"
+                        min="1"
+                        max="100000000"
+                        step="0.01"
+                        placeholder="e.g. 2000"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="campaign-duration">Campaign Duration (Days)</label>
+                    <input
+                        type="number"
+                        id="campaign-duration"
+                        name="duration_days"
+                        min="1"
+                        max="90"
+                        placeholder="e.g. 7"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="create-campaign-btn">
+                    Create Campaign
+                </button>
+
+                <p id="campaign-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="campaign-list-section">
+            <h2>Your Campaigns</h2>
+            <div id="campaigns-list">
+                <p>Loading campaigns...</p>
+            </div>
+        </section>
+
+       <section class="result-card">
+         <h2>Campaign Performance</h2>
+           <p>Record actual results for your saved campaigns and track their performance.</p>
+
+           <a href="{{ url_for('campaign_results_page') }}" class="catalog-link">
+             Record Campaign Results →
+          </a>
+
+          <a href="{{ url_for('analytics_page') }}" class="catalog-link">
+           View Campaign Analytics →
+      </a>
+      </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/campaigns.js') }}" defer></script>
+</body>
+</html>

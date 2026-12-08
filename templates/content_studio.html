@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create AI-powered marketing content for your small business with GrowMate.">
+    <title>Content Studio | GrowMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/content_studio.js') }}" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <p class="eyebrow">GROWMATE AI</p>
+            <h1>Content Studio</h1>
+            <p>Turn your products into marketing content that connects with customers.</p>
+            <a href="/" class="back-link">← Back to dashboard</a>
+        </header>
+
+        <section class="content-studio-layout">
+            <form id="content-studio-form" class="content-form">
+                <h2>Create marketing content</h2>
+                <p>Tell us what you want to promote.</p>
+
+                <div class="form-group">
+                    <label for="business-name">Business name *</label>
+                    <input
+                        id="business-name"
+                        name="business_name"
+                        type="text"
+                        maxlength="100"
+                        placeholder="Example: Sweet Crumbs Bakery"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="business-type">Business type *</label>
+                    <input
+                        id="business-type"
+                        name="business_type"
+                        type="text"
+                        maxlength="100"
+                        placeholder="Example: Bakery, Café, Clothing Store"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="product-name">Product or service name *</label>
+                    <input
+                        id="product-name"
+                        name="product_name"
+                        type="text"
+                        maxlength="100"
+                        placeholder="Example: Chocolate Truffle Cake"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="product-description">Product description</label>
+                    <textarea
+                        id="product-description"
+                        name="product_description"
+                        maxlength="500"
+                        rows="4"
+                        placeholder="Describe your product, its features and benefits..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="target-audience">Target audience *</label>
+                    <input
+                        id="target-audience"
+                        name="target_audience"
+                        type="text"
+                        maxlength="200"
+                        placeholder="Example: Students, families and birthday customers"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="platform">Marketing platform *</label>
+                    <select id="platform" name="platform" required>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="language">Content language *</label>
+                    <select id="language" name="language" required>
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="offer">Offer or discount (optional)</label>
+                    <input
+                        id="offer"
+                        name="offer"
+                        type="text"
+                        maxlength="200"
+                        placeholder="Example: 10% off this weekend"
+                    >
+                </div>
+
+                <button type="submit" id="generate-content-button">
+                    Generate Marketing Content
+                </button>
+
+                <p id="content-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <section class="content-results" aria-labelledby="results-heading">
+                <h2 id="results-heading">Your generated content</h2>
+                <p id="results-placeholder">
+                    Your marketing content will appear here after generation.
+                </p>
+
+                <div id="generated-content" hidden>
+                    <article class="result-card">
+                        <h3>Social media caption</h3>
+                        <p id="result-caption"></p>
+                        <button type="button" class="copy-button" data-copy="result-caption">Copy caption</button>
+                    </article>
+
+                    <article class="result-card">
+                        <h3>Call to action</h3>
+                        <p id="result-cta"></p>
+                        <button type="button" class="copy-button" data-copy="result-cta">Copy CTA</button>
+                    </article>
+
+                    <article class="result-card">
+                        <h3>Hashtags</h3>
+                        <p id="result-hashtags"></p>
+                        <button type="button" class="copy-button" data-copy="result-hashtags">Copy hashtags</button>
+                    </article>
+
+                    <article class="result-card">
+                        <h3>WhatsApp promotional message</h3>
+                        <p id="result-whatsapp"></p>
+                        <button type="button" class="copy-button" data-copy="result-whatsapp">Copy message</button>
+                    </article>
+
+                    <article class="result-card">
+                        <h3>Post ideas</h3>
+                        <p id="result-post-ideas"></p>
+                        <button type="button" class="copy-button" data-copy="result-post-ideas">Copy ideas</button>
+                    </article>
+
+                    <article class="result-card">
+                        <h3>Image generation prompt</h3>
+                        <p id="result-image-prompt"></p>
+                        <button type="button" class="copy-button" data-copy="result-image-prompt">Copy image prompt</button>
+                    </article>
+
+                    <article class="result-card">
+                        <h3>Poster headline</h3>
+                        <p id="result-poster-headline"></p>
+                        <button type="button" class="copy-button" data-copy="result-poster-headline">Copy headline</button>
+                    </article>
+                </div>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

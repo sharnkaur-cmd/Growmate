@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margin-Safe Offer Engine | GrowMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="campaigns-page">
+        <header class="campaigns-header">
+            <a href="/" class="back-link">← Back to Dashboard</a>
+            <h1>Margin-Safe Offer Engine</h1>
+            <p>Create attractive discounts without sacrificing your profit.</p>
+        </header>
+
+        <section class="campaign-form-section">
+            <h2>Check Your Discount</h2>
+            <p class="section-description">
+                Calculations use your saved product pricing.
+            </p>
+
+            <form id="offer-form">
+                <div class="form-group">
+                    <label for="offer-product">Product</label>
+                    <select id="offer-product" name="product_id" required>
+                        <option value="">Loading your products...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="discount-percent">Proposed Discount (%)</label>
+                    <input
+                        type="number"
+                        id="discount-percent"
+                        name="discount_percent"
+                        min="0"
+                        max="99.99"
+                        step="0.01"
+                        placeholder="e.g. 15"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="minimum-margin">Minimum Profit Margin (%)</label>
+                    <input
+                        type="number"
+                        id="minimum-margin"
+                        name="minimum_profit_margin"
+                        min="0"
+                        max="99.99"
+                        step="0.01"
+                        value="20"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="calculate-offer-btn">
+                    Check Offer Safety
+                </button>
+
+                <p id="offer-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section id="offer-result-section" class="campaign-list-section" hidden>
+            <h2>Offer Analysis</h2>
+            <div id="offer-result"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/offers.js') }}" defer></script>
+</body>
+</html>

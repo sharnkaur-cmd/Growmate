@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Business Advisor | GrowMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="advisor-page">
+
+    <main class="advisor-container">
+
+        <header class="advisor-page-heading">
+            <div class="advisor-eyebrow">YOUR BUSINESS GROWTH PARTNER</div>
+            <h1>AI Business Advisor</h1>
+            <p>Ask questions. Discover opportunities. Make smarter marketing decisions.</p>
+        </header>
+
+        <section class="advisor-chat-card">
+
+            <div class="advisor-chat-header">
+                <div class="advisor-avatar">G</div>
+
+                <div class="advisor-header-info">
+                    <h2>GrowMate AI</h2>
+                    <p>Your practical marketing assistant</p>
+                </div>
+
+                <div class="advisor-status">
+                    <span class="advisor-status-dot"></span>
+                    Online
+                </div>
+            </div>
+
+            <div class="advisor-chat-body">
+
+                <div id="advisor-chat-messages"
+                     class="advisor-chat-messages"
+                     aria-live="polite">
+
+                    <div class="advisor-message assistant-message">
+                        <div class="advisor-message-avatar">G</div>
+                        <div class="advisor-message-content">
+                            <span class="advisor-sender">GrowMate AI</span>
+                            <div class="advisor-bubble">
+                                <p>Hello! 👋 Welcome to GrowMate.</p>
+                                <p>I'm here to help you grow your business with practical marketing advice. What would you like to work on today?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="advisor-suggestions" id="advisor-suggestions">
+                    <p>Try asking</p>
+                    <div class="advisor-suggestion-list">
+                        <button type="button" class="advisor-suggestion"
+                            data-question="How can I increase my sales?">
+                            📈 Increase my sales
+                        </button>
+
+                        <button type="button" class="advisor-suggestion"
+                            data-question="Suggest affordable marketing ideas for my business.">
+                            💡 Marketing ideas
+                        </button>
+
+                        <button type="button" class="advisor-suggestion"
+                            data-question="How can I attract more customers?">
+                            👥 Get more customers
+                        </button>
+
+                        <button type="button" class="advisor-suggestion"
+                            data-question="How can I improve my campaign performance?">
+                            🎯 Improve my campaigns
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="advisor-composer">
+                <form id="advisor-chat-form">
+                    <label for="advisor-message">Message GrowMate AI</label>
+
+                    <div class="advisor-input-wrapper">
+                        <textarea
+                            id="advisor-message"
+                            name="message"
+                            rows="1"
+                            maxlength="2000"
+                            placeholder="Ask anything about your business..."
+                            required
+                        ></textarea>
+
+                        <button type="submit" id="advisor-send-button"
+                            aria-label="Send message">
+                            <span>Send</span>
+                            <span aria-hidden="true">➤</span>
+                        </button>
+                    </div>
+
+                    <div class="advisor-composer-footer">
+                        <span id="advisor-chat-status" role="status">
+                            Grow your business, one smart decision at a time.
+                        </span>
+                        <span>Maximum 2000 characters</span>
+                    </div>
+                </form>
+            </div>
+
+        </section>
+
+        <footer class="advisor-footer">
+
+            <span>Powered by GrowMate AI</span>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/advisor_chat.js') }}" defer></script>
+</body>
+</html>

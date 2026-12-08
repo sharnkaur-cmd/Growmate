@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Run marketing experiments and compare actual campaign variations with GrowMate AI.">
+    <title>Campaign Experiment Lab | GrowMate AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="campaigns-page">
+        <header class="campaigns-header">
+            <a href="/" class="back-link">← Back to Dashboard</a>
+            <p>12 / EXPERIMENT</p>
+            <h1>Campaign Experiment Lab</h1>
+            <p>Test ideas. Learn faster. Make smarter marketing decisions.</p>
+        </header>
+
+        <section class="campaign-form-section">
+            <h2>Create an Experiment</h2>
+            <p class="section-description">
+                Test two variations of a campaign and identify which performs better.
+            </p>
+
+            <form id="experiment-form">
+                <div class="form-group">
+                    <label for="experiment-name">Experiment Name</label>
+                    <input
+                        type="text"
+                        id="experiment-name"
+                        name="experiment_name"
+                        minlength="2"
+                        maxlength="100"
+                        placeholder="e.g. Festival Caption Test"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="campaign-id">Linked Campaign</label>
+                    <select id="campaign-id" name="campaign_id" required>
+                        <option value="">Loading campaigns...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="hypothesis">Experiment Hypothesis</label>
+                    <textarea
+                        id="hypothesis"
+                        name="hypothesis"
+                        minlength="5"
+                        maxlength="500"
+                        rows="3"
+                        placeholder="What do you expect to perform better, and why?"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="variable">Variable to Test</label>
+                    <select id="variable" name="variable_to_test" required>
+                        <option value="">Select variable</option>
+                        <option value="Caption">Caption</option>
+                        <option value="Image">Image</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Audience">Audience</option>
+                        <option value="Call to Action">Call to Action</option>
+                        <option value="Posting Time">Posting Time</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="variant-a">Variation A</label>
+                    <textarea
+                        id="variant-a"
+                        name="variant_a"
+                        minlength="2"
+                        maxlength="500"
+                        rows="3"
+                        placeholder="Describe your first version"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="variant-b">Variation B</label>
+                    <textarea
+                        id="variant-b"
+                        name="variant_b"
+                        minlength="2"
+                        maxlength="500"
+                        rows="3"
+                        placeholder="Describe your second version"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="success-metric">Success Metric</label>
+                    <select id="success-metric" name="success_metric" required>
+                        <option value="">Select success metric</option>
+                        <option value="Clicks">Clicks</option>
+                        <option value="Conversions">Conversions</option>
+                        <option value="Revenue">Revenue</option>
+                        <option value="Engagement">Engagement</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Experiment Duration (Days)</label>
+                    <input
+                        type="number"
+                        id="duration"
+                        name="duration_days"
+                        min="1"
+                        max="90"
+                        step="1"
+                        value="7"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="create-experiment-btn">
+                    Create Experiment
+                </button>
+
+                <p id="experiment-form-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="campaign-list-section">
+            <h2>Your Experiments</h2>
+            <p class="section-description">
+                Select an experiment to record results and compare its variations.
+            </p>
+
+            <div id="experiments-message" role="status" aria-live="polite">
+                Loading experiments...
+            </div>
+
+            <div id="experiments-list"></div>
+        </section>
+
+        <section class="campaign-form-section" id="result-entry-section" hidden>
+            <h2>Record Actual Results</h2>
+
+            <p class="section-description" id="selected-experiment-name">
+                Enter actual performance figures for each variation.
+            </p>
+
+            <p class="section-description">
+                Use real campaign data only. Do not enter estimated or invented results.
+            </p>
+
+            <form id="result-form">
+                <input type="hidden" id="result-experiment-id">
+
+                <div class="form-group">
+                    <label for="result-variant">Variation</label>
+                    <select id="result-variant" name="variant" required>
+                        <option value="A">Variation A</option>
+                        <option value="B">Variation B</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="result-clicks">Clicks</label>
+                    <input
+                        type="number"
+                        id="result-clicks"
+                        name="clicks"
+                        min="0"
+                        max="1000000000"
+                        step="1"
+                        value="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="result-conversions">Conversions</label>
+                    <input
+                        type="number"
+                        id="result-conversions"
+                        name="conversions"
+                        min="0"
+                        max="1000000000"
+                        step="1"
+                        value="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="result-revenue">Revenue (₹)</label>
+                    <input
+                        type="number"
+                        id="result-revenue"
+                        name="revenue"
+                        min="0"
+                        max="1000000000000"
+                        step="0.01"
+                        value="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="result-engagement">Engagement</label>
+                    <input
+                        type="number"
+                        id="result-engagement"
+                        name="engagement"
+                        min="0"
+                        max="1000000000"
+                        step="1"
+                        value="0"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="save-result-btn">
+                    Save Actual Results
+                </button>
+
+                <p id="result-form-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="result-card">
+                <h3>Recorded Variation Results</h3>
+
+                <div id="recorded-results">
+                    <p>No results loaded.</p>
+                </div>
+
+                <button type="button" id="compare-experiment-btn">
+                    Compare Variations
+                </button>
+
+                <div id="comparison-result" role="status" aria-live="polite"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/experiments.js') }}" defer></script>
+</body>
+</html>

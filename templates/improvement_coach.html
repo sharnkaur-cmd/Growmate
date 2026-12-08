@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Improvement Coach | GrowMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page-container">
+        <section class="page-header">
+            <h1>AI Improvement Coach</h1>
+            <p>Get practical marketing improvements based on your actual campaign results.</p>
+        </section>
+
+        <section class="result-card">
+            <form id="improvement-form">
+                <div class="form-group">
+                    <label for="improvement-campaign">Choose a campaign</label>
+                    <select id="improvement-campaign" required>
+                        <option value="">Loading campaigns...</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="improvement-submit">
+                    Generate Improvements
+                </button>
+            </form>
+
+            <p id="improvement-message" role="status"></p>
+        </section>
+
+        <section class="result-card" id="improvement-result-section" hidden>
+            <h2>AI Recommendations</h2>
+            <div id="improvement-result"></div>
+        </section>
+
+        <p>
+            <a href="{{ url_for('analytics_page') }}">← Back to Analytics</a>
+        </p>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/improvement_coach.js') }}" defer></script>
+</body>
+</html>

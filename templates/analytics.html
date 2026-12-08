@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Analytics | GrowMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page-container">
+        <section class="page-header">
+            <h1>Campaign Analytics</h1>
+            <p>Understand your marketing performance using recorded campaign results.</p>
+        </section>
+
+        <section id="analytics-message" class="form-card" role="status">
+            Loading campaign analytics...
+        </section>
+
+        <section id="analytics-dashboard" hidden>
+            <div class="analytics-summary">
+                <article class="analytics-card">
+                    <h3>Total Spend</h3>
+                    <p id="total-spend">—</p>
+                </article>
+
+                <article class="analytics-card">
+                    <h3>Total Revenue</h3>
+                    <p id="total-revenue">—</p>
+                </article>
+
+                <article class="analytics-card">
+                    <h3>Total Reach</h3>
+                    <p id="total-reach">—</p>
+                </article>
+
+                <article class="analytics-card">
+                    <h3>Impressions</h3>
+                    <p id="total-impressions">—</p>
+                </article>
+
+                <article class="analytics-card">
+                    <h3>Total Clicks</h3>
+                    <p id="total-clicks">—</p>
+                </article>
+
+                <article class="analytics-card">
+                    <h3>Conversions</h3>
+                    <p id="total-conversions">—</p>
+                </article>
+
+                <article class="analytics-card">
+                    <h3>Click-through Rate</h3>
+                    <p id="click-through-rate">—</p>
+                </article>
+
+                <article class="analytics-card">
+                    <h3>Conversion Rate</h3>
+                    <p id="conversion-rate">—</p>
+                </article>
+
+                <article class="analytics-card">
+                    <h3>Return on Ad Spend</h3>
+                    <p id="return-on-ad-spend">—</p>
+                </article>
+            </div>
+
+            
+            <section class="result-card">
+             <h2>Campaign Performance</h2>
+
+             <div class="form-group">
+              <label for="campaign-filter">Choose Campaign</label>
+               <select id="campaign-filter">
+              <option value="all">All Campaigns</option>
+               </select>
+            </div>
+
+           <div id="campaign-results-list"></div>
+        </section>
+
+<!-- A/B Experiment Analytics -->
+<section class="result-card experiment-analytics-section">
+    <h2>A/B Experiment Performance</h2>
+    <p>Compare experiment variations and identify the better-performing option.</p>
+
+    <div class="analytics-summary experiment-summary">
+        <article class="analytics-card">
+            <h3>Total Experiments</h3>
+            <p id="total-experiments">—</p>
+        </article>
+
+        <article class="analytics-card">
+            <h3>Completed Experiments</h3>
+            <p id="completed-experiments">—</p>
+        </article>
+    </div>
+
+    <div id="experiment-analytics-message" role="status">
+        Loading experiment analytics...
+    </div>
+
+    <div id="experiment-results-list"></div>
+</section>
+
+
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/experiment_analytics.js') }}"></script>
+</body>
+</html>

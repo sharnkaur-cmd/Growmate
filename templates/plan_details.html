@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Details | GrowMate AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/plan-details.css') }}">
+</head>
+
+<body>
+
+    <main class="plan-details-container">
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            ← Back to Home
+        </a>
+
+        <section class="plan-details-card">
+
+            <span class="plan-duration" id="plan-duration">
+                {{ plan.duration }}
+            </span>
+
+            <h1 id="plan-name">{{ plan.name }} Plan</h1>
+
+            <div class="plan-price" id="plan-price">
+                {{ plan.price }}
+            </div>
+
+            <p id="plan-description">{{ plan.description }}</p>
+
+            <h2>What's included in this plan?</h2>
+
+            <ul>
+                {% for feature in plan.features %}
+                    <li>{{ feature }}</li>
+                {% endfor %}
+            </ul>
+
+            <h2>How it works</h2>
+
+            <ol>
+                <li>Set up your business profile.</li>
+                <li>Explore GrowMate marketing tools.</li>
+                <li>Create and manage your marketing campaigns.</li>
+                <li>Track your marketing performance.</li>
+            </ol>
+
+            <a href="{{ url_for('business_profile_page') }}"
+               class="plan-button">
+                Continue to Business Profile
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

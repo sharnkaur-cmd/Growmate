@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your business products and services with GrowMate AI.">
+
+    <title>Products & Services | GrowMate AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <script
+        src="{{ url_for('static', filename='js/app.js') }}"
+        defer
+    ></script>
+</head>
+
+<body class="profile-page">
+
+    <main class="profile-container">
+
+        <header class="profile-header">
+            <a href="/" class="profile-brand">GrowMate<span>AI</span></a>
+
+            <p class="profile-step">BUSINESS SETUP · STEP 2</p>
+
+            <h1>Manage what you sell.</h1>
+
+            <p class="profile-subtitle">
+                Add your products and services so GrowMate can help you
+                create better campaigns, understand your margins and
+                recommend profitable offers.
+            </p>
+
+            <div class="profile-progress">
+                <span></span>
+            </div>
+
+            <p class="progress-label">Products & Services</p>
+        </header>
+
+        <section class="profile-card">
+
+            <div class="profile-card-heading">
+                <div>
+                    <p class="section-eyebrow">YOUR CATALOGUE</p>
+                    <h2>Add a product or service</h2>
+                    <p>Enter accurate prices to help calculate profit margins.</p>
+                </div>
+
+                <div class="profile-icon" aria-hidden="true">✦</div>
+            </div>
+
+            <form id="product-form">
+
+                <input type="hidden" id="product-id" name="product_id">
+
+                <div class="profile-form-section">
+
+                    <div class="profile-form-grid">
+
+                        <div class="profile-field">
+                            <label for="product-name">
+                                Product or service name <span>*</span>
+                            </label>
+
+                            <input
+                                id="product-name"
+                                name="name"
+                                type="text"
+                                maxlength="100"
+                                placeholder="e.g. Chocolate Cake"
+                                required
+                            >
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="product-category">
+                                Category <span>*</span>
+                            </label>
+
+                            <input
+                                id="product-category"
+                                name="category"
+                                type="text"
+                                maxlength="60"
+                                placeholder="e.g. Bakery"
+                                required
+                            >
+                        </div>
+
+                        <div class="profile-field profile-full-width">
+                            <label for="product-description">
+                                Description
+                            </label>
+
+                            <textarea
+                                id="product-description"
+                                name="description"
+                                maxlength="500"
+                                rows="3"
+                                placeholder="Describe your product or service..."
+                            ></textarea>
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="selling-price">
+                                Selling price (₹) <span>*</span>
+                            </label>
+
+                            <input
+                                id="selling-price"
+                                name="selling_price"
+                                type="number"
+                                min="0.01"
+                                max="100000000"
+                                step="0.01"
+                                placeholder="e.g. 500"
+                                required
+                            >
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="cost-price">
+                                Cost price (₹) <span>*</span>
+                            </label>
+
+                            <input
+                                id="cost-price"
+                                name="cost_price"
+                                type="number"
+                                min="0"
+                                max="100000000"
+                                step="0.01"
+                                placeholder="e.g. 280"
+                                required
+                            >
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="profile-divider"></div>
+
+                <div class="profile-form-footer">
+
+                    <p class="profile-required">
+                        * Required fields
+                    </p>
+
+                    <div>
+                        <button
+                            type="button"
+                            id="cancel-product-edit"
+                            class="profile-save-button"
+                            hidden
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="product-submit-button"
+                            class="profile-save-button"
+                        >
+                            Add product
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <p
+                    id="product-status"
+                    class="profile-status"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+        </section>
+
+        <section class="profile-card">
+
+            <div class="profile-card-heading">
+                <div>
+                    <p class="section-eyebrow">YOUR INVENTORY</p>
+                    <h2>Saved products & services</h2>
+                    <p>Manage the products and services in your catalogue.</p>
+                </div>
+            </div>
+
+            <div
+                id="products-list"
+                aria-live="polite"
+            >
+                <p class="profile-status">
+                    Loading your saved products...
+                </p>
+            </div>
+
+        </section>
+
+        <footer class="profile-footer">
+            <p>Made for small businesses, powered by GrowMate AI.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>

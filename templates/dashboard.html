@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your GrowMate business and marketing overview dashboard.">
+    <title>Dashboard | GrowMate AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+</head>
+
+<body>
+    <div class="dashboard-layout">
+
+        <aside class="dashboard-sidebar">
+            <a href="/" class="brand">GrowMate AI</a>
+
+            <nav class="dashboard-nav">
+                <a href="/dashboard" class="active">Dashboard</a>
+                <a href="{{ url_for('business_profile_page') }}">Business Profile</a>
+                <a href="{{ url_for('business_model_page') }}">Business Growth</a>
+                <a href="{{ url_for('content_studio_page') }}">Content Studio</a>
+                <a href="{{ url_for('products_page') }}">Products & Services</a>
+                <a href="{{ url_for('customers_page') }}">Customers</a>
+                <a href="{{ url_for('campaigns_page') }}">Campaigns</a>
+                <a href="{{ url_for('offers_page') }}">Offers</a>
+                <a href="{{ url_for('budget_page') }}">Budget Advisor</a>
+                <a href="{{ url_for('analytics_page') }}">Analytics</a>
+                <a href="{{ url_for('campaign_results_page') }}">Campaign Results</a>
+                <a href="{{ url_for('experiments_page') }}">Experiment Lab</a>
+                <a href="{{ url_for('improvement_coach_page') }}">Improvement Coach</a>
+                <a href="{{ url_for('advisor_chat_page') }}">AI Advisor</a>
+                <a href="#pricing-plans">Pricing Plans</a>
+            </nav>
+
+            <a href="/" class="back-home">← Back to Home</a>
+        </aside>
+
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <div>
+                    <p class="dashboard-eyebrow">YOUR WORKSPACE</p>
+                    <h1>Business Overview</h1>
+                    <p>Manage your marketing activities and track business performance.</p>
+                </div>
+
+                <a href="{{ url_for('business_profile_page') }}" class="dashboard-primary-btn">
+                    Edit Business Profile
+                </a>
+            </header>
+
+            <section class="dashboard-welcome">
+                <div>
+                    <p>WELCOME TO GROWMATE</p>
+                    <h2 id="dashboard-business-name">Your Business</h2>
+                    <span id="dashboard-business-category">
+                        Your marketing workspace at a glance
+                    </span>
+                    <p id="dashboard-business-location"></p>
+                </div>
+                <div class="welcome-icon">GM</div>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Performance Overview</h2>
+                        <p>Your available marketing performance information.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-metrics">
+                    <article class="metric-card">
+                        <span>Total Campaigns</span>
+                        <strong id="metric-campaigns">—</strong>
+                        <small>Campaigns created</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Total Impressions</span>
+                        <strong id="metric-impressions">—</strong>
+                        <small>Campaign impressions</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Total Clicks</span>
+                        <strong id="metric-clicks">—</strong>
+                        <small>Campaign clicks</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Total Conversions</span>
+                        <strong id="metric-conversions">—</strong>
+                        <small>Recorded conversions</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Total Reach</span>
+                        <strong id="metric-reach">—</strong>
+                        <small>People reached by campaigns</small>
+                    </article>
+
+                    <article class="metric-card">
+                        <span>Total Revenue</span>
+                        <strong id="metric-revenue">—</strong>
+                        <small>Recorded campaign revenue</small>
+                    </article>
+                </div>
+
+                <p id="dashboard-status" class="dashboard-status" role="status">
+                    Loading your business overview...
+                </p>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Marketing Workspace</h2>
+                        <p>Quick access to your GrowMate tools.</p>
+                    </div>
+                </div>
+
+                <div class="workspace-grid">
+
+                    <a href="{{ url_for('content_studio_page') }}" class="workspace-card">
+                        <span>01</span>
+                        <h3>Content Studio</h3>
+                        <p>Create marketing content for your business.</p>
+                        <b>Open Studio →</b>
+                    </a>
+
+                    <a href="{{ url_for('campaigns_page') }}" class="workspace-card">
+                        <span>02</span>
+                        <h3>Campaigns</h3>
+                        <p>Create and manage marketing campaigns.</p>
+                        <b>Manage Campaigns →</b>
+                    </a>
+
+                    <a href="{{ url_for('products_page') }}" class="workspace-card">
+                        <span>03</span>
+                        <h3>Products & Services</h3>
+                        <p>Manage your business offerings.</p>
+                        <b>View Products →</b>
+                    </a>
+
+                    <a href="{{ url_for('customers_page') }}" class="workspace-card">
+                        <span>04</span>
+                        <h3>Customers</h3>
+                        <p>Access your customer records.</p>
+                        <b>View Customers →</b>
+                    </a>
+
+                    <a href="{{ url_for('offers_page') }}" class="workspace-card">
+                        <span>05</span>
+                        <h3>Offers</h3>
+                        <p>Create and manage business offers.</p>
+                        <b>Manage Offers →</b>
+                    </a>
+
+                    <a href="{{ url_for('budget_page') }}" class="workspace-card">
+                        <span>06</span>
+                        <h3>Budget Advisor</h3>
+                        <p>Review your marketing budget planning.</p>
+                        <b>Open Advisor →</b>
+                    </a>
+
+                    <a href="{{ url_for('analytics_page') }}" class="workspace-card">
+                        <span>07</span>
+                        <h3>Analytics</h3>
+                        <p>Review campaign performance data.</p>
+                        <b>View Analytics →</b>
+                    </a>
+
+                    <a href="{{ url_for('experiments_page') }}" class="workspace-card">
+                        <span>08</span>
+                        <h3>Experiment Lab</h3>
+                        <p>Compare campaign variations and results.</p>
+                        <b>Run Experiments →</b>
+                    </a>
+
+                    <a href="{{ url_for('improvement_coach_page') }}" class="workspace-card">
+                        <span>09</span>
+                        <h3>Improvement Coach</h3>
+                        <p>Explore ways to improve your campaigns.</p>
+                        <b>Get Suggestions →</b>
+                    </a>
+
+                    <a href="{{ url_for('advisor_chat_page') }}" class="workspace-card">
+                        <span>10</span>
+                        <h3>AI Growth Advisor</h3>
+                        <p>Ask questions about your marketing strategy.</p>
+                        <b>Chat with Advisor →</b>
+                    </a>
+
+                    <a href="#pricing-plans" class="workspace-card">
+                        <span>11</span>
+                        <h3>Pricing Plans</h3>
+                        <p>Explore GrowMate plans, prices, durations and features.</p>
+                        <b>View Plans →</b>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- Pricing Plans -->
+            <section class="dashboard-section dashboard-pricing" id="pricing-plans">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Choose Your Growth Plan</h2>
+                        <p>Explore GrowMate plans designed for your business growth.</p>
+                    </div>
+                </div>
+
+                <div class="pricing-grid">
+
+                    <article class="pricing-card">
+                        <span class="plan-duration">7 DAYS</span>
+                        <h3>Starter</h3>
+                        <div class="plan-price">₹499</div>
+                        <p>Explore smarter marketing for your business.</p>
+
+                        <a href="{{ url_for('plan_details_page', plan_type='starter') }}"
+                           class="plan-button">
+                            View 7-Day Plan
+                        </a>
+                    </article>
+
+                    <article class="pricing-card pricing-featured">
+                        <span class="plan-duration">15 DAYS</span>
+                        <h3>Growth</h3>
+                        <div class="plan-price">₹999</div>
+                        <p>Build momentum with more marketing tools.</p>
+
+                        <a href="{{ url_for('plan_details_page', plan_type='growth') }}"
+                           class="plan-button">
+                            View 15-Day Plan
+                        </a>
+                    </article>
+
+                    <article class="pricing-card">
+                        <span class="plan-duration">30 DAYS</span>
+                        <h3>Business</h3>
+                        <div class="plan-price">₹1,499</div>
+                        <p>Build a consistent marketing workflow.</p>
+
+                        <a href="{{ url_for('plan_details_page', plan_type='business') }}"
+                           class="plan-button">
+                            View 30-Day Plan
+                        </a>
+                    </article>
+
+                </div>
+
+                <p class="pricing-note">
+                    Plan durations and prices are displayed for the GrowMate prototype.
+                    Payment and subscription activation are not yet connected.
+                </p>
+
+            </section>
+
+            <footer class="dashboard-footer">
+                GrowMate AI · Marketing that grows with you
+            </footer>
+
+        </main>
+    </div>
+</body>
+</html>
